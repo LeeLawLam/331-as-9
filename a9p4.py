@@ -37,6 +37,7 @@ Author: <Your name here>
 """
 
 
+import math
 from sys import flags
 
 
@@ -44,8 +45,22 @@ def neighboringPrimesHack(n: int, e: int) -> int:
     """
     Hack RSA assuming the primes used to generate n are neighboring primes
     """
-    raise NotImplementedError()
+    a = math.isqrt(n)
+    if a * a < n:
+        a += 1
 
+    while True:
+        b2 = a * a - n
+        b = math.isqrt(b2)
+
+        if b * b == b2:
+            p = a - b
+            q = a + b
+            phi = (p - 1) * (q - 1)
+            d = pow(e, -1, phi)
+            return d
+
+        a += 1
 
 def test():
     "Run tests"

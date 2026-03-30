@@ -48,7 +48,35 @@ def NSizeHack(blocks: List[int], n: int) -> str:
     """
     Hack RSA knowing block size is 6, e is 3, and that none of the words end in the letter A 
     """
-    raise NotImplementedError()
+    message = ""
+    base = len(SYMBOLS)
+
+    for block in blocks:
+        low = 0
+        high = n
+        blockInt = 0
+
+        while low <= high:
+            mid = (low + high) // 2
+            cube = mid * mid * mid
+
+            if cube == block:
+                blockInt = mid
+                break
+            elif cube < block:
+                low = mid + 1
+            else:
+                high = mid - 1
+
+        blockMessage = []
+        for i in range(5, -1, -1):
+            charIndex = blockInt // (base ** i)
+            blockInt = blockInt % (base ** i)
+            blockMessage.insert(0, SYMBOLS[charIndex])
+
+        message += ''.join(blockMessage)
+
+    return message.rstrip(SYMBOLS[0])
 
 
 def test():

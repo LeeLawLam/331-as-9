@@ -45,8 +45,14 @@ def finitePrimeHack(t: int, n: int, e: int) -> Tuple[int, int, int]:
     """
     Hack RSA assuming there are no primes larger than t
     """
-    raise NotImplementedError()
-
+    for p in range(2, t + 1):
+        if n % p == 0:
+            q = n // p
+            if p > q:
+                p, q = q, p
+            phi = (p - 1) * (q - 1)
+            d = pow(e, -1, phi)
+            return (p, q, d)
 
 def test():
     "Run tests"

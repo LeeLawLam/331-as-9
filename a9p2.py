@@ -48,7 +48,15 @@ def blockSizeHack(blocks: List[int], n: int, e: int) -> str:
     """
     Hack RSA assuming a block size of 1
     """
-    raise NotImplementedError()
+    message = ""
+
+    for block in blocks:
+        for i in range(len(SYMBOLS)):
+            if pow(i, e, n) == block:
+                message += SYMBOLS[i]
+                break
+
+    return message
 
 
 def test():
